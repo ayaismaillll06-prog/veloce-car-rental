@@ -1,0 +1,86 @@
+extends layout
+block content
+  section.hero
+    .hero-shade
+    .container.hero-content
+      .eyebrow.light-eyebrow
+        span.eyebrow-line
+        | THE ROAD IS YOURS
+      h1 Find the car<br>that moves <em>you.</em>
+      p From city streets to open roads, enjoy a seamless rental experience made around your plans.
+      .hero-actions
+        a.btn.btn-primary(href="/cars") Explore our cars <i class="fa-solid fa-arrow-right"></i>
+        a.btn.btn-ghost(href="#how-it-works") How it works
+      .hero-trust
+        span
+          i.fa-solid.fa-circle-check
+          | Easy booking
+        span
+          i.fa-solid.fa-shield-halved
+          | Trusted vehicles
+        span
+          i.fa-solid.fa-headset
+          | Here for you
+  section.search-strip
+    .container.search-card
+      form.search-form(action="/cars" method="GET")
+        label
+          span.search-label <i class="fa-solid fa-magnifying-glass"></i> Find your ride
+          input(type="text" name="search" placeholder="Search by brand or model")
+        label
+          span.search-label <i class="fa-solid fa-car-side"></i> Category
+          select(name="category")
+            option(value="") All categories
+            option(value="economy") Economy
+            option(value="sedan") Sedan
+            option(value="SUV") SUV
+            option(value="luxury") Luxury
+        button.btn.btn-dark(type="submit") Search cars <i class="fa-solid fa-arrow-right"></i>
+  section.section.container
+    .section-heading
+      div
+        .eyebrow
+          span.eyebrow-line
+          | HANDPICKED FOR YOU
+        h2 Our <em>featured</em> cars
+        p Find the perfect match for every kind of journey.
+      a.text-link(href="/cars") View all cars <i class="fa-solid fa-arrow-right"></i>
+    if cars.length
+      .car-grid
+        each car in cars
+          include partials/car-card
+    else
+      .empty-state
+        i.fa-solid.fa-car
+        h3 Your next ride is waiting
+        p Our fleet is being updated. Check back soon.
+        a.btn.btn-primary(href="/cars") Browse fleet
+  section.benefits-section#how-it-works
+    .container
+      .section-heading centered
+        .eyebrow
+          span.eyebrow-line
+          | THE VELOCE DIFFERENCE
+        h2 More than a ride. <em>Peace of mind.</em>
+        p Every detail is designed to make getting on the road effortless.
+      .benefit-grid
+        .benefit
+          span.benefit-icon <i class="fa-solid fa-calendar-check"></i>
+          h3 Booking made simple
+          p Choose your dates, find your car, and reserve in just a few clicks.
+        .benefit
+          span.benefit-icon <i class="fa-solid fa-car-burst"></i>
+          h3 Quality you can trust
+          p Explore a curated fleet of vehicles ready for your next adventure.
+        .benefit
+          span.benefit-icon <i class="fa-solid fa-wallet"></i>
+          h3 Clear, fair pricing
+          p Know your daily rate and total rental cost before you book.
+  section.cta-section
+    .container.cta-inner
+      div
+        .eyebrow.light-eyebrow
+          span.eyebrow-line
+          | READY WHEN YOU ARE
+        h2 Make room for<br>your next <em>adventure.</em>
+      a.btn.btn-primary(href="/cars") Find your car <i class="fa-solid fa-arrow-right"></i>

@@ -1,0 +1,49 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    meta(name="theme-color" content="#101b2d")
+    title #{title || 'Veloce'} | Veloce
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css")
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    header.site-header
+      .container.nav-wrap
+        a.brand(href="/" aria-label="Veloce home")
+          img.brand-logo(src="/img/brand/veloce-logo.svg" alt="Veloce Car Rental")
+        button.nav-toggle(type="button" aria-label="Toggle navigation")
+          i.fa-solid.fa-bars
+        nav.main-nav
+          a(href="/" class= page==='home' ? 'active' : '') Home
+          a(href="/cars" class= page==='cars' ? 'active' : '') Explore cars
+          if currentUser
+            if currentUser.role === 'admin'
+              a(href="/admin" class= page==='admin' ? 'active' : '') Admin dashboard
+            a(href="/my-bookings") My bookings
+            a(href="/profile" class= page==='profile' ? 'active' : '') My profile
+            .nav-user
+            span.user-dot
+              if currentUser.photo
+                img.user-avatar(
+                  src=`/img/users/${currentUser.photo}`,
+                  alt="User Photo"
+                )
+
+            span= currentUser.name.split(' ')[0]
+            a.nav-login(href="/logout") Log out
+          else
+            a.nav-login(href="/login") Log in
+            a.btn.btn-small(href="/signup") Get started
+    main
+      block content
+    footer.site-footer
+      .container.footer-inner
+        a.brand.brand-light(href="/" aria-label="Veloce home")
+          img.brand-logo(src="/img/brand/veloce-logo.svg" alt="Veloce Car Rental")
+        p Your next journey starts with the right car.
+        span © #{year} Veloce. Drive with confidence.
+    script(src="/js/main.js")

@@ -1,0 +1,38 @@
+extends layout
+block content
+  section.page-hero
+    .container
+      .eyebrow.light-eyebrow
+        span.eyebrow-line
+        | YOUR ACCOUNT
+      h1 My <em>profile.</em>
+      p Keep your personal details up to date.
+  section.container.profile-section
+    .profile-card
+      .profile-heading
+        if currentUser.photo && currentUser.photo !== 'default.jpg'
+          img.profile-avatar(src='/img/users/' + currentUser.photo alt='Profile photo')
+        else
+          .profile-avatar.profile-avatar-fallback
+            i.fa-solid.fa-user
+        div
+          h2= currentUser.name
+          p= currentUser.email
+      if updated
+        .success-message Your profile has been updated successfully.
+      if error
+        .alert= error
+      form.profile-form(action='/profile' method='POST' enctype='multipart/form-data')
+        label Full name
+          input(type='text' name='name' required value=currentUser.name autocomplete='name')
+        label Email address
+          input(type='email' name='email' required value=currentUser.email autocomplete='email')
+        label Phone number
+          input(type='tel' name='phone' required value=currentUser.phone autocomplete='tel' inputmode='tel')
+        label Profile photo
+          input(type='file' name='photo' accept='image/*')
+          small Upload a JPG, PNG, or WebP image. Your photo will be resized automatically.
+        .profile-actions
+          a.btn.btn-outline(href='/') Cancel
+          button.btn.btn-primary(type='submit') Save changes <i class="fa-solid fa-check"></i>
+      p.profile-note To change your password, use the password reset option on the login page.

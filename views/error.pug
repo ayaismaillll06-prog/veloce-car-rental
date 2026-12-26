@@ -1,0 +1,6 @@
+extends layout
+block content
+  .empty-state.error-state
+    i.fa-solid.fa-triangle-exclamation
+    h1= message || 'Something went wrong'
+    a.btn.btn-primary(href="/") Back to home

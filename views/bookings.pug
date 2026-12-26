@@ -1,0 +1,36 @@
+extends layout
+block content
+  section.page-hero
+    .container
+      .eyebrow.light-eyebrow
+        span.eyebrow-line
+        | YOUR VELOCE ACCOUNT
+      h1 Your <em>journeys.</em>
+      p All your reservations, together in one place.
+  section.container.section
+    if bookings.length
+      .booking-list
+        each booking in bookings
+          .booking-card
+            .booking-car-icon
+              i.fa-solid.fa-car-side
+            .booking-main
+              h3= booking.car ? booking.car.brand + ' ' + booking.car.model : 'Car booking'
+              p= new Date(booking.startDate).toLocaleDateString('en-GB-u-nu-latn') + ' — ' + new Date(booking.endDate).toLocaleDateString('en-GB-u-nu-latn')
+              .booking-meta
+                span #{booking.days} days
+                span #{booking.paymentStatus || 'unpaid'}
+            .booking-side
+              strong= Number(booking.totalPrice).toLocaleString('en-US-u-nu-latn') + ' EGP'
+              span.status(class='status-' + booking.status)= booking.status
+              if booking.status === 'pending' && booking.paymentStatus === 'unpaid'
+                button.pay-btn(type="button" data-checkout=booking._id) Pay securely
+              if ['pending','confirmed'].includes(booking.status)
+                form(action="/bookings/" + booking._id + "/cancel" method="POST" onsubmit="return confirm('Cancel this booking?')")
+                  button.cancel-btn(type="submit") Cancel booking
+    else
+      .empty-state
+        i.fa-regular.fa-calendar
+        h3 No bookings yet
+        p Your next adventure is just a few clicks away.
+        a.btn.btn-primary(href="/cars") Explore cars

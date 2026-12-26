@@ -1,0 +1,27 @@
+extends layout
+block content
+  .auth-page
+    .auth-image
+      .auth-image-copy
+        .eyebrow.light-eyebrow
+          span.eyebrow-line
+          | YOUR JOURNEY STARTS HERE
+        h2 The freedom<br>to go <em>further.</em>
+        p Find the keys to your next great story.
+    .auth-panel
+      .auth-box
+        a.back-link(href="/") <i class="fa-solid fa-arrow-left"></i> Back home
+        .eyebrow
+          span.eyebrow-line
+          | WELCOME BACK
+        h1 Good to see <em>you.</em>
+        p.auth-muted Log in to continue your journey.
+        if error
+          .alert= error
+        form.auth-form(action="/login" method="POST")
+          label Email address
+            input(type="email" name="email" placeholder="you@example.com" required)
+          label Password
+            input(type="password" name="password" placeholder="Enter your password" required)
+          button.btn.btn-primary.btn-full(type="submit") Log in <i class="fa-solid fa-arrow-right"></i>
+        p.auth-switch New to Veloce? <a href="/signup">Create an account</a>

@@ -1,0 +1,72 @@
+extends layout
+block content
+  .container.detail-wrap
+    a.back-link(href="/cars") <i class="fa-solid fa-arrow-left"></i> Back to fleet
+    if error
+      .alert= error
+    
+    -
+      const fallbackPhotos = [
+        'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=85',
+        'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85',
+        'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1400&q=85',
+        'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1400&q=85',
+        'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85',
+        'https://images.unsplash.com/photo-1502874527348-2a6c5e6e1f7a?auto=format&fit=crop&w=1400&q=85',
+        'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1400&q=85',
+        'https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1400&q=85',
+        'https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1400&q=85',
+        'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1400&q=85'
+        
+      ];
+      const carKey = String(car._id || car.brand + car.model);
+      const imageIndex = [...carKey].reduce((total, char) => total + char.charCodeAt(0), 0) % fallbackPhotos.length;
+      const storedImage = car.images && car.images.length ? String(car.images[0]) : '';
+      const photo = storedImage
+        ? (storedImage.startsWith('http') || storedImage.startsWith('/') ? storedImage : '/img/cars/' + storedImage)
+        : fallbackPhotos[imageIndex];
+    .detail-grid
+      .detail-visual
+        img(src=photo alt=car.brand + ' ' + car.model)
+        span.car-category= car.category
+      .detail-content
+        .eyebrow
+          span.eyebrow-line
+          | READY FOR THE ROAD
+        h1= car.brand + ' ' + car.model
+        p.detail-sub= car.year + ' model · ' + (car.licensePlate || 'Premium fleet')
+        .detail-price
+          strong= Number(car.pricePerDay).toLocaleString('en-US-u-nu-latn')
+          span EGP <small>/ day</small>
+        .spec-grid
+          .spec
+            i.fa-solid.fa-user-group
+            span Seats
+            strong= car.seats || 5
+          .spec
+            i.fa-solid.fa-gears
+            span Transmission
+            strong= car.transmission || 'Automatic'
+          .spec
+            i.fa-solid.fa-gas-pump
+            span Fuel type
+            strong= car.fuelType || 'Not specified'
+          .spec
+            i.fa-solid.fa-car
+            span Category
+            strong= car.category
+        if currentUser
+          form.booking-form(action="/bookings" method="POST")
+            input(type="hidden" name="car" value=car._id)
+            h3 Reserve this car
+            .date-fields
+              label Pick-up date
+                input(type="date" name="startDate" required min=new Date().toISOString().slice(0,10))
+              label Return date
+                input(type="date" name="endDate" required min=new Date().toISOString().slice(0,10))
+            button.btn.btn-primary.btn-full(type="submit") Reserve now <i class="fa-solid fa-arrow-right"></i>
+            small You will see your booking in My bookings. Payment can be completed from your account.
+        else
+          .login-prompt
+            p Sign in to reserve this car and manage your trips.
+            a.btn.btn-primary.btn-full(href="/login") Log in to book

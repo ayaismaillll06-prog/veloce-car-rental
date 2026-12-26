@@ -1,0 +1,34 @@
+extends layout
+block content
+  section.page-hero
+    .container
+      .eyebrow.light-eyebrow
+        span.eyebrow-line
+        | OUR COLLECTION
+      h1 Choose your <em>next ride.</em>
+      p A car for every plan, every road, every version of you.
+  section.container.section
+    form.filter-bar(action="/cars" method="GET")
+      label
+        span Search
+        input(type="search" name="search" value=query.search || '' placeholder="Brand or model")
+      label
+        span Category
+        select(name="category")
+          option(value="") All categories
+          each cat in ['economy','sedan','SUV','luxury']
+            option(value=cat selected=query.category===cat)= cat.charAt(0).toUpperCase()+cat.slice(1)
+      button.btn.btn-dark(type="submit") Apply filters
+      a.clear-link(href="/cars") Clear
+    .results-line
+      p Showing <strong>#{cars.length}</strong> available #{cars.length===1?'car':'cars'}
+    if cars.length
+      .car-grid
+        each car in cars
+          include partials/car-card
+    else
+      .empty-state
+        i.fa-solid.fa-car-side
+        h3 No cars found
+        p Try another search or category.
+        a.btn.btn-primary(href="/cars") See all cars

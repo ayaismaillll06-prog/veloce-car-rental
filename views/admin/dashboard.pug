@@ -1,0 +1,102 @@
+extends ../layout
+block content
+  section.page-hero.admin-hero
+    .container
+      .eyebrow.light-eyebrow
+        span.eyebrow-line
+        | MANAGEMENT CENTER
+      h1 Admin <em>dashboard.</em>
+      p Manage your fleet, bookings, and customers from one place.
+  section.container.admin-section
+    .admin-stats
+      .admin-stat
+        span Total cars
+        strong= cars.length
+        i.fa-solid.fa-car-side
+      .admin-stat
+        span Customers
+        strong= customers
+        i.fa-solid.fa-users
+      .admin-stat
+        span Pending bookings
+        strong= pendingBookings
+        i.fa-solid.fa-clock
+    .admin-heading
+      div
+        .eyebrow
+          span.eyebrow-line
+          | YOUR FLEET
+        h2 Manage <em>cars</em>
+      a.btn.btn-primary(href="/admin/cars/new") <i class="fa-solid fa-plus"></i> Add new car
+    if cars.length
+      .admin-table-wrap
+        table.admin-table
+          thead
+            tr
+              th Vehicle
+              th Category
+              th Price / day
+              th Status
+              th Actions
+          tbody
+            each car in cars
+              tr
+                td
+                  strong= car.brand + ' ' + car.model
+                  small= car.year + ' · ' + car.licensePlate
+                td= car.category
+                td= Number(car.pricePerDay).toLocaleString('en-US-u-nu-latn') + ' EGP'
+                td
+                  span.status(class='status-' + car.status)= car.status
+                td.admin-actions
+                  a.table-action(href='/admin/cars/' + car._id + '/edit') Edit
+                  form(action='/admin/cars/' + car._id + '/delete' method='POST' onsubmit="return confirm('Delete this car?')")
+                    button.table-action.danger(type='submit') Delete
+    else
+      .empty-state
+        i.fa-solid.fa-car
+        h3 No cars added yet
+        p Add your first vehicle to publish it on the website.
+        a.btn.btn-primary(href="/admin/cars/new") Add a car
+    .admin-heading.booking-admin-heading
+      div
+        .eyebrow
+          span.eyebrow-line
+          | RESERVATIONS
+        h2 Recent <em>bookings</em>
+    if bookings.length
+      .admin-table-wrap
+        table.admin-table
+          thead
+            tr
+              th Customer
+              th Car
+              th Rental dates
+              th Total
+              th Status
+              th Update status
+          tbody
+            each booking in bookings
+              tr
+                td
+                  strong= booking.user ? booking.user.name : 'Deleted user'
+                  small= booking.user ? booking.user.phone : ''
+                td= booking.car ? booking.car.brand + ' ' + booking.car.model : 'Deleted car'
+                td
+                  = new Date(booking.startDate).toLocaleDateString('en-GB-u-nu-latn')
+                  |  – 
+                  = new Date(booking.endDate).toLocaleDateString('en-GB-u-nu-latn')
+                td= Number(booking.totalPrice).toLocaleString('en-US-u-nu-latn') + ' EGP'
+                td
+                  span.status(class='status-' + booking.status)= booking.status
+                td
+                  form.status-form(action='/admin/bookings/' + booking._id + '/status' method='POST')
+                    select(name='status' aria-label='Booking status')
+                      each status in ['pending','confirmed','active','completed','cancelled']
+                        option(value=status selected=booking.status===status)= status
+                    button.btn.btn-small.btn-dark(type='submit') Save
+    else
+      .empty-state
+        i.fa-solid.fa-calendar
+        h3 No bookings yet
+        p Customer reservations will appear here.

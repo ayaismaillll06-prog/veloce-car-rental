@@ -1,0 +1,32 @@
+-
+  const fallbackPhotos = {
+    economy: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1100&q=85',
+    sedan: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1100&q=85',
+    suv: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1100&q=85',
+    luxury: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85'
+  };
+  const categoryKey = String(car.category || 'sedan').toLowerCase();
+  const fallbackPhoto = fallbackPhotos[categoryKey] || fallbackPhotos.sedan;
+  const storedImage = car.images && car.images.length ? String(car.images[0]) : '';
+  const photo = storedImage
+    ? (storedImage.startsWith('http') || storedImage.startsWith('/') ? storedImage : '/img/cars/' + storedImage)
+    : fallbackPhoto;
+
+article.car-card
+  a.car-photo(href="/cars/" + car._id)
+    img(src=photo alt=car.brand + ' ' + car.model loading="lazy" onerror="this.onerror=null;this.src='/img/brand/hero-car.jpg'")
+    span.car-category= car.category || 'Premium'
+    span.photo-arrow <i class="fa-solid fa-arrow-up-right-from-square"></i>
+  .car-info
+    .car-title-row
+      div
+        h3= car.brand + ' ' + car.model
+        p= car.year + ' · ' + (car.transmission || 'Automatic')
+      .price
+        strong= Number(car.pricePerDay).toLocaleString('en-US-u-nu-latn')
+        small EGP / day
+    .car-specs
+      span <i class="fa-solid fa-user-group"></i> #{car.seats || 5} seats
+      span <i class="fa-solid fa-gas-pump"></i> #{car.fuelType || 'Fuel'}
+      span <i class="fa-solid fa-gears"></i> #{car.transmission || 'Automatic'}
+    a.card-link(href="/cars/" + car._id) View details <i class="fa-solid fa-arrow-right"></i>

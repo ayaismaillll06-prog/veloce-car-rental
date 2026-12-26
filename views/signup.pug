@@ -1,0 +1,34 @@
+extends layout
+block content
+  .auth-page
+    .auth-image.signup-image
+      .auth-image-copy
+        .eyebrow.light-eyebrow
+          span.eyebrow-line
+          | DRIVE YOUR WAY
+        h2 Your next<br>chapter is <em>calling.</em>
+        p Create your account and make every journey count.
+    .auth-panel
+      .auth-box
+        a.back-link(href="/") <i class="fa-solid fa-arrow-left"></i> Back home
+        .eyebrow
+          span.eyebrow-line
+          | JOIN VELOCE
+        h1 Let’s get <em>moving.</em>
+        p.auth-muted Create an account to start booking.
+        if error
+          .alert= error
+        form.auth-form(action="/signup" method="POST")
+          label Full name
+            input(type="text" name="name" placeholder="Your full name" required)
+          label Email address
+            input(type="email" name="email" placeholder="you@example.com" required)
+          label Phone number
+            input(type="tel" name="phone" placeholder="01xxxxxxxxx" required)
+          .two-fields
+            label Password
+              input(type="password" name="password" placeholder="At least 6 characters" minlength="6" required)
+            label Confirm password
+              input(type="password" name="confirmPassword" placeholder="Repeat password" minlength="6" required)
+          button.btn.btn-primary.btn-full(type="submit") Create account <i class="fa-solid fa-arrow-right"></i>
+        p.auth-switch Already have an account? <a href="/login">Log in</a>
